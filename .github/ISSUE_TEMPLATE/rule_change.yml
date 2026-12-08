@@ -1,0 +1,34 @@
+name: Rule change or new rule
+description: Propose a change to a rule in SKILL.md
+labels: [rule]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: Which rule?
+      description: The rule ID, e.g. R-INVARIANCE-09, and the current wording.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What does the current rule get wrong?
+      description: Describe an actual case where the current wording produces a worse answer.
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: What case would fail without this change?
+      description: This is required. A rule change with no failing case is not reviewable.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Confirmations
+      options:
+        - label: This change does not weaken a hard constraint (R-CONSTRAINT-02, R-CONSTRAINT-03).
+          required: true
+        - label: I understand that a rule with no case will fail CI.
+          required: true
