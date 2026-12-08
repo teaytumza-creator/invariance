@@ -7,3 +7,7 @@ build/
 dist/
 *.egg-info/
 .DS_Store
+
+# Handover artefacts are rebuilt locally, not versioned (they contain this repo)
+export/*.bundle
+export/*.tar.gz
