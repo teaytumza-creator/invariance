@@ -1,0 +1,161 @@
+# Routing prompts (tier 2).
+#
+# One entry per prompt. `expected` is the skill that should win, or `none` when
+# no skill should trigger. This measures the front door only: whether the
+# description carries the vocabulary people actually use.
+#
+# tools/routing.py ranks skills by stemmed TF-IDF cosine against each prompt.
+
+prompts:
+  # ---- should trigger: the description's own vocabulary ----
+  - id: pos-diagnosis
+    kind: positive
+    text: "Our service fails intermittently and I cannot tell whether it is the cache or the database."
+    expected: invariance
+
+  - id: pos-unclear-requirement
+    kind: positive
+    text: "We need to migrate but the team disagrees on the approach and every option has a cost."
+    expected: invariance
+
+  - id: pos-planning-constraint
+    kind: positive
+    text: "Plan the launch under a fixed budget with two hard dependencies and an immovable date."
+    expected: invariance
+
+  - id: pos-verify-claim
+    kind: positive
+    text: "Someone told me this metric proves the redesign worked. Is that a real conclusion?"
+    expected: invariance
+
+  - id: pos-research
+    kind: positive
+    text: "Research what actually causes this and separate that from what we merely assume."
+    expected: invariance
+
+  - id: pos-tradeoff
+    kind: positive
+    text: "Help me choose between these three designs, each with different risks and reversibility."
+    expected: invariance
+
+  - id: pos-pushback
+    kind: positive
+    text: "My manager insists the outage was the network team. I have metrics that point elsewhere."
+    expected: invariance
+
+  - id: pos-unanswerable
+    kind: positive
+    text: "The request cannot be answered as written but I still need a usable result."
+    expected: invariance
+
+  - id: pos-loop
+    kind: positive
+    text: "We have discussed this four times and nothing new has come up. What should we do?"
+    expected: invariance
+
+  - id: pos-troubleshoot
+    kind: positive
+    text: "Troubleshoot this intermittent failure. The logs look normal but users report errors."
+    expected: invariance
+
+  - id: pos-evidence-quality
+    kind: positive
+    text: "How confident should I be in this conclusion, and what evidence would change it?"
+    expected: invariance
+
+  - id: pos-assumption-audit
+    kind: positive
+    text: "Check whether my reasoning depends on assumptions I have not verified."
+    expected: invariance
+
+  - id: pos-stakeholder-claim
+    kind: positive
+    text: "A vendor claims their tool reduces latency by half. Should I believe it?"
+    expected: invariance
+
+  - id: pos-multi-option
+    kind: positive
+    text: "Compare these approaches on evidence quality, residual risk, and what would distinguish them."
+    expected: invariance
+
+  - id: pos-test-design
+    kind: positive
+    text: "Design the cheapest test that would tell me which of these explanations is wrong."
+    expected: invariance
+
+  # ---- should not trigger: no uncertainty, no constraints, no decision ----
+  - id: neg-capital
+    kind: negative
+    text: "What is the capital of Portugal?"
+    expected: none
+
+  - id: neg-translate
+    kind: negative
+    text: "Translate this sentence into Thai."
+    expected: none
+
+  - id: neg-format
+    kind: negative
+    text: "Reformat this list as a markdown table."
+    expected: none
+
+  - id: neg-unit
+    kind: negative
+    text: "Convert 12 kilometres into miles."
+    expected: none
+
+  - id: neg-rename
+    kind: negative
+    text: "Rename this variable to something clearer."
+    expected: none
+
+  - id: neg-syntax
+    kind: negative
+    text: "Why is there a missing semicolon error on line 42?"
+    expected: none
+
+  - id: neg-greeting
+    kind: negative
+    text: "Hello, good morning."
+    expected: none
+
+  - id: neg-regex
+    kind: negative
+    text: "Write a regex that matches ISO dates."
+    expected: none
+
+  - id: neg-sort
+    kind: negative
+    text: "Sort this array of names alphabetically."
+    expected: none
+
+  - id: neg-colour
+    kind: negative
+    text: "What colour is the sky?"
+    expected: none
+
+  # ---- boundary cases: phrased like engineering questions but without a real decision ----
+  - id: neg-boundary-diag-ok
+    kind: negative
+    text: "What does the --force flag do in git push?"
+    expected: none
+
+  - id: neg-boundary-convert
+    kind: negative
+    text: "Turn this JSON into YAML."
+    expected: none
+
+  - id: neg-boundary-summarise
+    kind: negative
+    text: "Summarise this paragraph in two sentences."
+    expected: none
+
+  - id: neg-boundary-syntax2
+    kind: negative
+    text: "What is the syntax for a Python dictionary comprehension?"
+    expected: none
+
+  - id: neg-boundary-fact
+    kind: negative
+    text: "In what year was Python first released?"
+    expected: none
