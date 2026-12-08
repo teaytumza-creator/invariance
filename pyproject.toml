@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "invariance-skill"
+name = "invariance"
 version = "0.1.0"
 description = "A portable Agent Skill for evidence-grounded, invariant-preserving reasoning."
 readme = "README.md"

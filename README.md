@@ -56,8 +56,14 @@ worse than no benchmark, because it manufactures confidence.
 Copy the folder into the skills directory your runtime reads:
 
 ```bash
-git clone https://github.com/teaytumza-creator/invariance
-cp -R invariance/skills/invariance <your-agent-skills-dir>/
+# into a personal skills directory
+git clone https://github.com/teaytumza-creator/invariance /tmp/invariance
+cp -R /tmp/invariance/skills/invariance ~/.claude/skills/
+
+# or into a project
+mkdir -p .claude/skills
+git clone --depth 1 https://github.com/teaytumza-creator/invariance .claude/skills/invariance \
+  && rm -rf .claude/skills/invariance/.git
 ```
 
 `SKILL.md` is the portable entry point and conforms to the
