@@ -1,0 +1,8 @@
+# Replace with the real maintainer before the first merge.
+*  @teaytumza-creator
+
+# Rules that must not change without explicit review.
+/skills/invariance/SKILL.md          @teaytumza-creator
+/evals/                              @teaytumza-creator
+/tools/traceability.py               @teaytumza-creator
+/SECURITY.md                         @teaytumza-creator
