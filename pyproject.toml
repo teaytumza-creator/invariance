@@ -20,6 +20,9 @@ packages = ["tools"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+# The repo root must be importable so bare `pytest -q` (the documented and
+# CI-run command) can `import tools`. Without it, only `python -m pytest` works.
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
