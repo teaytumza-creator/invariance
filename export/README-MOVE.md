@@ -1,6 +1,26 @@
 # Moving `invariance` to a new repository
 
-Three artefacts, all built from commit `ecad13a` and verified by test:
+## Option 0 — clone it from GitHub (easiest, no download)
+
+The branch is already pushed to the old repository, so there is nothing to
+download. If you read the rest of this file, it is for context only.
+
+```bash
+git clone -b arena/aecef31c-newforme https://github.com/teaytumza-creator/newforme.git invariance
+cd invariance
+git branch -M main
+git remote set-url origin https://github.com/teaytumza-creator/invariance.git
+git push -u origin main
+```
+
+That is the whole move — `set-url` already replaces the old remote. Verified end to end: clone from GitHub, push into an
+empty bare remote, 40 files and the full history arrive on `main`.
+
+---
+
+## Options 1 and 2 — from the artefacts
+
+Three artefacts, rebuilt from the branch tip and verified by test:
 
 | File | Use when |
 | --- | --- |
