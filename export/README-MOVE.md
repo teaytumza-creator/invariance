@@ -1,11 +1,12 @@
 # Moving `invariance` to a new repository
 
-Two artefacts, both built from commit `445c3d9` and verified by test:
+Three artefacts, all built from commit `ecad13a` and verified by test:
 
 | File | Use when |
 | --- | --- |
 | `invariance.bundle` | You want the full history. Recommended. |
 | `invariance-source.tar.gz` | You only want the files, fresh history. |
+| `README-MOVE.md` | This file: the commands, and what breaks. |
 
 ---
 
@@ -54,7 +55,7 @@ tar -xzf invariance-source.tar.gz
 cd invariance
 git init -b main
 git add -A
-git commit -m "feat: add invariance — a portable agent skill with enforced rule coverage"
+git commit -m "feat: add invariance - a portable agent skill with enforced rule coverage"
 git remote add origin https://github.com/teaytumza-creator/invariance.git
 git push -u origin main
 ```
