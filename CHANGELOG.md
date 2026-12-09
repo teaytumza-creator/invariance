@@ -5,6 +5,25 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `skills/synthesis/` — second skill: construct the answer that does not exist
+  yet (constructive trigger from the constraint ledger, written
+  observe-orient-decide-act turns with belief updates, kill tests). 14 numbered
+  rules (`R-TRIGGER-23` … `R-BOUNDARY-36`) and three references.
+- 13 behavioural cases covering every synthesis rule; `evals/cases.yaml` now
+  serves both skills.
+- 10 routing prompts targeting synthesis. With two skills, `tools/routing.py`
+  enters its measurable mode (ADR 0003): trigger decisions are reported per
+  prompt.
+
+### Changed
+
+- `tools/traceability.py` accepts a skills root and checks every skill against
+  the shared case set; rule IDs must be unique across skills.
+- README and AGENTS.md counts updated in the same commit (the README drift
+  tests enforce this).
+
 ## [0.1.0] - 2026-12-08
 
 First public version. Integrates two prior design drafts into one skill, keeping

@@ -43,7 +43,7 @@ jobs:
         run: python -m tools.check_repo .
 
       - name: Every rule is exercised by a case
-        run: python -m tools.traceability skills/invariance evals/cases.yaml reports/coverage.md
+        run: python -m tools.traceability skills evals/cases.yaml reports/coverage.md
 
       - name: Routing benchmark
         run: python -m tools.routing evals/routing.yaml skills reports/routing.md

@@ -10,6 +10,7 @@ from tools.traceability import (
     Conflict,
     build_report,
     extract_rules,
+    gather_rules,
     load_cases,
     main,
     render_markdown,
@@ -148,11 +149,37 @@ def test_main_writes_report_file(tmp_path):
     assert "R-A-01" in out.read_text(encoding="utf-8")
 
 
+def test_gather_rules_collects_multiple_skills(tmp_path):
+    for name, rule_id in (("alpha", "R-A-01"), ("beta", "R-B-02")):
+        skill = tmp_path / name
+        skill.mkdir()
+        (skill / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: x\n---\n<!-- rule: {rule_id} -->\nText.\n",
+            encoding="utf-8",
+        )
+    rules = gather_rules(tmp_path)
+    assert [(rule.skill, rule.id) for rule in rules] == [
+        ("alpha", "R-A-01"),
+        ("beta", "R-B-02"),
+    ]
+
+
+def test_cross_skill_duplicate_rule_id_is_rejected(tmp_path):
+    for name in ("alpha", "beta"):
+        skill = tmp_path / name
+        skill.mkdir()
+        (skill / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: x\n---\n<!-- rule: R-A-01 -->\nText.\n",
+            encoding="utf-8",
+        )
+    with pytest.raises(ValueError, match="duplicate rule id"):
+        gather_rules(tmp_path)
+
+
 def test_repository_rules_are_all_covered():
-    """Guard against editing SKILL.md without extending the cases."""
+    """Guard against editing any SKILL.md without extending the cases."""
     root = Path(__file__).resolve().parents[1]
-    body = (root / "skills" / "invariance" / "SKILL.md").read_text(encoding="utf-8")
-    rules = extract_rules(body)
+    rules = gather_rules(root / "skills")
     cases = load_cases(root / "evals" / "cases.yaml")
     rules, conflicts = build_report(rules, cases)
     assert conflicts == []
