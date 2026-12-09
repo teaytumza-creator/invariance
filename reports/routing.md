@@ -5,16 +5,13 @@ vocabulary people actually use. Says nothing about reasoning quality.
 
 ## What this measures
 
-Only 1 skill exists in this repository, so **absolute
-trigger decisions are not measurable**: with no competing candidate,
-no threshold can make *do not trigger* win. Only ranking is reported.
-Trigger precision/recall will appear automatically once a second skill
-is added.
+With 2 competing skills, absolute trigger decisions are
+measurable and reported below.
 
 ## Ranking
 
-- Positive prompts: 15
-- Correct skill ranked first: 15/15 (100%)
+- Positive prompts: 25
+- Correct skill ranked first: 25/25 (100%)
 - Required: 90%
 
 ## Known limits of this method
@@ -29,33 +26,43 @@ is added.
 
 | Prompt | Expected | Best match | Score | Result |
 | --- | --- | --- | --- | --- |
-| `pos-diagnosis` | `invariance` | invariance | 0.0292 | ok |
-| `pos-unclear-requirement` | `invariance` | invariance | 0.0712 | ok |
-| `pos-planning-constraint` | `invariance` | invariance | 0.0649 | ok |
-| `pos-verify-claim` | `invariance` | invariance | 0.1004 | ok |
-| `pos-research` | `invariance` | invariance | 0.0391 | ok |
-| `pos-tradeoff` | `invariance` | invariance | 0.0270 | ok |
-| `pos-pushback` | `invariance` | invariance | 0.0346 | ok |
-| `pos-unanswerable` | `invariance` | invariance | 0.2128 | ok |
-| `pos-loop` | `invariance` | invariance | 0.0361 | ok |
-| `pos-troubleshoot` | `invariance` | invariance | 0.0649 | ok |
-| `pos-evidence-quality` | `invariance` | invariance | 0.1292 | ok |
-| `pos-assumption-audit` | `invariance` | invariance | 0.1239 | ok |
-| `pos-stakeholder-claim` | `invariance` | invariance | 0.0361 | ok |
-| `pos-multi-option` | `invariance` | invariance | 0.0629 | ok |
-| `pos-test-design` | `invariance` | invariance | 0.1186 | ok |
-| `neg-capital` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-translate` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-format` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-unit` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-rename` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-syntax` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-greeting` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-regex` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-sort` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-colour` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-boundary-diag-ok` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-boundary-convert` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-boundary-summarise` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-boundary-syntax2` | `none` | invariance | 0.0000 | no trigger modelled |
-| `neg-boundary-fact` | `none` | invariance | 0.0000 | no trigger modelled |
+| `pos-diagnosis` | `invariance` | invariance | 0.0319 | ok |
+| `pos-unclear-requirement` | `invariance` | invariance | 0.0755 | ok |
+| `pos-planning-constraint` | `invariance` | invariance | 0.0692 | ok |
+| `pos-verify-claim` | `invariance` | invariance | 0.1061 | ok |
+| `pos-research` | `invariance` | invariance | 0.0419 | ok |
+| `pos-tradeoff` | `invariance` | invariance | 0.0258 | ok |
+| `pos-pushback` | `invariance` | invariance | 0.0367 | ok |
+| `pos-unanswerable` | `invariance` | invariance | 0.2303 | ok |
+| `pos-loop` | `invariance` | invariance | 0.0267 | ok |
+| `pos-troubleshoot` | `invariance` | invariance | 0.0697 | ok |
+| `pos-evidence-quality` | `invariance` | invariance | 0.1276 | ok |
+| `pos-assumption-audit` | `invariance` | invariance | 0.1301 | ok |
+| `pos-stakeholder-claim` | `invariance` | invariance | 0.0381 | ok |
+| `pos-multi-option` | `invariance` | invariance | 0.0590 | ok |
+| `pos-test-design` | `invariance` | invariance | 0.1176 | ok |
+| `neg-capital` | `none` | invariance | 0.0000 | — |
+| `neg-translate` | `none` | invariance | 0.0000 | — |
+| `neg-format` | `none` | invariance | 0.0000 | — |
+| `neg-unit` | `none` | invariance | 0.0000 | — |
+| `neg-rename` | `none` | invariance | 0.0000 | — |
+| `neg-syntax` | `none` | invariance | 0.0000 | — |
+| `neg-greeting` | `none` | invariance | 0.0000 | — |
+| `neg-regex` | `none` | invariance | 0.0000 | — |
+| `neg-sort` | `none` | invariance | 0.0000 | — |
+| `neg-colour` | `none` | invariance | 0.0000 | — |
+| `neg-boundary-diag-ok` | `none` | invariance | 0.0000 | — |
+| `neg-boundary-convert` | `none` | invariance | 0.0000 | — |
+| `neg-boundary-summarise` | `none` | invariance | 0.0000 | — |
+| `neg-boundary-syntax2` | `none` | invariance | 0.0000 | — |
+| `neg-boundary-fact` | `none` | invariance | 0.0000 | — |
+| `syn-nothing-fits` | `synthesis` | synthesis | 0.2063 | ok |
+| `syn-blank-space` | `synthesis` | synthesis | 0.2428 | ok |
+| `syn-decision-today` | `synthesis` | synthesis | 0.2998 | ok |
+| `syn-stuck-loop` | `synthesis` | synthesis | 0.1968 | ok |
+| `syn-kill-test` | `synthesis` | synthesis | 0.1160 | ok |
+| `syn-ranked-hypotheses` | `synthesis` | synthesis | 0.2033 | ok |
+| `syn-ooda-turn` | `synthesis` | synthesis | 0.1517 | ok |
+| `syn-revise-built` | `synthesis` | synthesis | 0.3249 | ok |
+| `syn-empty-search` | `synthesis` | synthesis | 0.1501 | ok |
+| `syn-cheap-reversible` | `synthesis` | synthesis | 0.0848 | ok |

@@ -38,10 +38,11 @@ is not allowed to do it either:
   fails the build if a rule in `SKILL.md` is never exercised by `evals/cases.yaml`,
   or if a case claims a rule that does not exist. A rule with no case is a claim
   without evidence — exactly what the skill refuses to accept from a model.
-- **The benchmark refuses to report numbers it cannot support.** Routing is
-  measured under one skill, where trigger *precision* is mathematically
-  unmeasurable. The tool reports ranking only and says why, instead of fitting a
-  threshold until the number looks good.
+- **The benchmark refuses to report numbers it cannot support.** With one
+  skill, trigger *precision* is mathematically unmeasurable, so the tool
+  reports ranking only and says why. A second skill makes trigger decisions
+  measurable — the report then shows each one — but the tool still refuses to
+  fit a threshold until the number looks good.
 - **Known limits are in the report, not in a footnote.** Bag-of-words cannot see
   negation, so the tool strips the exclusion clause and states that exclusions
   are therefore unverified. The routing benchmark is lexical only — it catches a
@@ -101,9 +102,9 @@ python -m pip install -r requirements-dev.txt
 
 python -m tools.check_spec skills          # conforms to the Agent Skills spec
 python -m tools.check_repo .               # every link resolves, every YAML parses
-python -m tools.traceability skills/invariance evals/cases.yaml reports/coverage.md
+python -m tools.traceability skills evals/cases.yaml reports/coverage.md
 python -m tools.routing evals/routing.yaml skills reports/routing.md
-pytest -q                                  # 111 tests
+pytest -q                                  # 113 tests
 ruff check tools tests
 ```
 
@@ -118,29 +119,40 @@ ruff check tools tests
 **Tier 3 is not automated, and this repository does not pretend otherwise.** Tier
 1 and 2 are proven here in CI on every pull request; tier 3 is not. That
 asymmetry is the honest state of the project, not an oversight.
-`evals/cases.yaml` holds 17 cases with expected and prohibited behaviour. Running
+`evals/cases.yaml` holds 30 cases with expected and prohibited behaviour. Running
 them needs a real runtime and a judgement. A tier-3 result is only reportable
 with the runtime, model version, skill commit, input, output, and evaluator
 recorded. No receipt, no number.
 
 ## Layout
 
+Two skills ship — `invariance` checks an answer until it survives scrutiny;
+`synthesis` constructs the answer that does not exist yet and revises it as
+observations arrive.
+
 ```text
 .
-├── skills/invariance/
-│   ├── SKILL.md              # entry point, 255 lines, 22 numbered rules
-│   └── references/           # loaded on demand, never required
-│       ├── evidence.md       # claim classes, confidence, pushback protocol
-│       ├── invariance.md     # the paraphrase test and its limits
-│       ├── search.md         # pruning, novelty slot, stop conditions
-│       ├── mapping.md        # relation transfer, not resemblance
-│       └── promotion.md      # one run is not a rule
+├── skills/
+│   ├── invariance/
+│   │   ├── SKILL.md              # entry point, 255 lines, 22 numbered rules
+│   │   └── references/           # loaded on demand, never required
+│   │       ├── evidence.md       # claim classes, confidence, pushback protocol
+│   │       ├── invariance.md     # the paraphrase test and its limits
+│   │       ├── search.md         # pruning, novelty slot, stop conditions
+│   │       ├── mapping.md        # relation transfer, not resemblance
+│   │       └── promotion.md      # one run is not a rule
+│   └── synthesis/
+│       ├── SKILL.md              # the constructive loop, 14 numbered rules
+│       └── references/           # loaded on demand, never required
+│           ├── construction.md   # candidates from constraints, kill tests
+│           ├── loop.md           # written observe-orient-decide-act turns
+│           └── belief.md         # updates without numbers, ranked hypotheses
 ├── evals/
-│   ├── cases.yaml            # 17 behavioural cases, each claiming rules
-│   └── routing.yaml          # 30 routing prompts
-├── tools/                    # the four checks above
-├── tests/                    # 111 tests, including this repo's own failures
-└── reports/                  # generated coverage and routing reports
+│   ├── cases.yaml                # 30 behavioural cases, each claiming rules
+│   └── routing.yaml              # 40 routing prompts
+├── tools/                        # the four checks above
+├── tests/                        # 113 tests, including this repo's own failures
+└── reports/                      # generated coverage and routing reports
 ```
 
 ## Contributing

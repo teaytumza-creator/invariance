@@ -14,8 +14,9 @@ changing anything that looks like an improvement.**
 
 ## What this repository is
 
-A portable **Agent Skill** — `skills/invariance/` — plus the tooling that proves
-the skill's claims are respected by the repository itself.
+Two portable **Agent Skills** — `skills/invariance/` and `skills/synthesis/` —
+plus the tooling that proves the skills' claims are respected by the repository
+itself.
 
 The skill instructs an agent to never claim verification that did not happen.
 The repository therefore may not claim verification it cannot run. Every tool
@@ -25,7 +26,7 @@ here exists to make a claim checkable:
 | --- | --- |
 | `tools/check_spec.py` | `SKILL.md` conforms to the Agent Skills specification |
 | `tools/check_repo.py` | every local markdown link resolves, every YAML parses |
-| `tools/traceability.py` | every rule ID in `SKILL.md` is exercised by a case |
+| `tools/traceability.py` | every rule ID in every `SKILL.md` is exercised by a case |
 | `tools/routing.py` | the description carries the vocabulary people search for |
 
 ---
@@ -47,7 +48,8 @@ and in `evals/cases.yaml`:
 ```
 
 `tools/traceability.py` fails the build in both directions: a rule with no case,
-and a case naming a rule that does not exist. Currently 22 rules, 17 cases.
+and a case naming a rule that does not exist. Currently 36 rules across two
+skills, 30 cases. Rule IDs must be unique across skills.
 
 If you add a rule, you add a case. If you cannot write a case, the rule is not
 yet a requirement — it is a hope, and it does not belong in the file.
@@ -61,13 +63,13 @@ python -m pip install -r requirements-dev.txt
 
 python -m tools.check_spec skills
 python -m tools.check_repo .
-python -m tools.traceability skills/invariance evals/cases.yaml reports/coverage.md
+python -m tools.traceability skills evals/cases.yaml reports/coverage.md
 python -m tools.routing evals/routing.yaml skills reports/routing.md
 pytest -q
 ruff check tools tests
 ```
 
-All six must pass before you push. `pytest -q` currently reports **111 passed**.
+All six must pass before you push. `pytest -q` currently reports **113 passed**.
 
 ---
 

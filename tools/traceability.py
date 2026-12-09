@@ -1,7 +1,11 @@
-"""Cross-check that every rule in a skill is exercised by an evaluation case.
+"""Cross-check that every rule in every skill is exercised by an evaluation case.
 
 A rule with no case is a claim without evidence. This repository applies that
 standard to itself, so the report is a build artefact rather than a comment.
+
+The first argument is a skill directory containing ``SKILL.md``, or a skills
+root whose subdirectories each hold one — every skill found is checked against
+the same case set, and rule IDs must be unique across all of them.
 
 Rule IDs live in the skill body as HTML comments:
 
@@ -31,6 +35,7 @@ class Rule:
     id: str
     text: str
     line: int
+    skill: str = ""
     cases: list[str] = field(default_factory=list)
 
     @property
@@ -70,6 +75,27 @@ def extract_rules(body: str) -> list[Rule]:
         )
         line = body.count("\n", 0, match.start()) + 1
         rules.append(Rule(id=rule_id, text=text[:300], line=line))
+    return rules
+
+
+def gather_rules(skill_root: Path) -> list[Rule]:
+    """Collect rules from one skill file, or from every skill under a directory."""
+    single = skill_root / "SKILL.md"
+    if single.is_file():
+        bodies = [(skill_root.name, single)]
+    else:
+        bodies = sorted(
+            (path.parent.name, path) for path in skill_root.glob("*/SKILL.md")
+        )
+    rules: list[Rule] = []
+    seen: set[str] = set()
+    for name, path in bodies:
+        for rule in extract_rules(path.read_text(encoding="utf-8")):
+            if rule.id in seen:
+                raise ValueError(f"duplicate rule id: {rule.id}")
+            seen.add(rule.id)
+            rule.skill = name
+            rules.append(rule)
     return rules
 
 
@@ -119,13 +145,13 @@ def render_markdown(rules: list[Rule], conflicts: list[Conflict], cases: list[di
         f"- Rules exercised by at least one case: {len(covered)} ({percent:.0f}%)",
         f"- Cases: {len(cases)} ({len(critical)} critical)",
         "",
-        "| Rule | Line | Covered by | Text |",
-        "| --- | --- | --- | --- |",
+        "| Rule | Skill | Line | Covered by | Text |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for rule in rules:
         cases_text = ", ".join(f"`{case}`" for case in rule.cases) or "**uncovered**"
         text = rule.text.replace("|", "\\|")
-        lines.append(f"| `{rule.id}` | {rule.line} | {cases_text} | {text} |")
+        lines.append(f"| `{rule.id}` | {rule.skill} | {rule.line} | {cases_text} | {text} |")
     if conflicts:
         lines += [
             "",
@@ -144,10 +170,10 @@ def main(argv: list[str] | None = None) -> int:
     cases_path = Path(argv[1]) if len(argv) > 1 else Path("evals/cases.yaml")
     out = Path(argv[2]) if len(argv) > 2 else None
 
-    body = (skill / "SKILL.md").read_text(encoding="utf-8")
-    rules = extract_rules(body)
+    body_file = skill / "SKILL.md"
+    rules = gather_rules(skill)
     if not rules:
-        print(f"ERROR {skill}/SKILL.md: no rule markers found")
+        print(f"ERROR {body_file}: no rule markers found")
         return 1
     cases = load_cases(cases_path)
     rules, conflicts = build_report(rules, cases)

@@ -185,3 +185,48 @@ MIT, declared in `LICENSE`, in `pyproject.toml`, and in the skill frontmatter.
 Each of these is a real gap. None of them is the *first* gap. Adding them now
 would produce the same failure as the earlier drafts: a well-decorated repository
 whose central claim is unverified.
+
+---
+
+## ADR 0007: Ship the constructive loop as a second skill
+
+**Status:** accepted
+
+### Context
+
+A supplementary mechanism was proposed: when no answer exists, construct one
+from the constraints; run the work as written observe-orient-decide-act turns;
+update belief after each observation. The instinct was to extend
+`skills/invariance/SKILL.md` with it.
+
+Three facts blocked that path:
+
+1. `SKILL.md` is 255 lines against a 256-line budget. Every added sentence is
+   a token paid on every activation (see the rejected alternative in
+   `AGENTS.md`).
+2. A rule added without a case cannot merge (ADR 0002), so the extension would
+   grow both files at once and blur two different triggers: *checking* an
+   answer and *constructing* one.
+3. ADR 0003 promised that trigger precision becomes measurable the moment a
+   second skill exists — a promise kept in code but never exercised.
+
+### Decision
+
+Ship `skills/synthesis/` as its own Agent Skills package, leave `invariance`
+byte-for-byte alone, and extend `tools/traceability.py` to hold every skill
+under the skills root to the one rule. The naming of "OODA" and "Bayesian
+update" is bounded by `R-BOUNDARY-35`: a skill cannot run them; the names
+describe a writing discipline whose updates must be traceable to stated
+evidence.
+
+### Consequence
+
+- The routing report enters its measurable mode: trigger decisions are shown
+  per prompt. No threshold is fitted and no precision number is claimed — the
+  gate was on skill count, and the limit statements remain in the report.
+- Traceability runs once over the whole skills root; rule IDs must now be
+  unique across skills.
+- A runtime can activate one skill or both. The vocabulary split between the
+  two descriptions is load-bearing and is enforced by the routing benchmark.
+- The uncomfortable asymmetry stays: tier 3 is not automated for either skill
+  (ADR 0004).

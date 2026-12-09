@@ -154,5 +154,5 @@ def test_repository_prompts_file_is_valid():
     root = Path(__file__).resolve().parents[1]
     prompts = load_prompts(root / "evals" / "routing.yaml")
     assert len(prompts) >= 20
-    assert {p.expected for p in prompts} <= {"invariance", "none"}
+    assert {p.expected for p in prompts} <= {"invariance", "synthesis", "none"}
     assert sum(1 for p in prompts if p.should_trigger) >= 10

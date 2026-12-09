@@ -159,3 +159,54 @@ prompts:
     kind: negative
     text: "In what year was Python first released?"
     expected: none
+
+  # ---- should trigger: synthesis (construction, the loop, belief updates) ----
+  - id: syn-nothing-fits
+    kind: positive
+    text: "No candidate survives our constraints and the search has come up empty. Can something be built instead of chosen?"
+    expected: synthesis
+
+  - id: syn-blank-space
+    kind: positive
+    text: "The design space looks blank. Construct candidates from the constraints and name what each one trades away."
+    expected: synthesis
+
+  - id: syn-decision-today
+    kind: positive
+    text: "A decision is due today while the picture keeps changing. How do we decide and update as new observations arrive?"
+    expected: synthesis
+
+  - id: syn-stuck-loop
+    kind: positive
+    text: "Our team is stuck looping on the same unsolved question with no new observations."
+    expected: synthesis
+
+  - id: syn-kill-test
+    kind: positive
+    text: "Give each candidate its kill test — the cheapest observation that would show it fails."
+    expected: synthesis
+
+  - id: syn-ranked-hypotheses
+    kind: positive
+    text: "Keep two ranked hypotheses alive and tell me which observation would separate them cheaply."
+    expected: synthesis
+
+  - id: syn-ooda-turn
+    kind: positive
+    text: "Run the next turn as observe, orient, decide, act, and close it with the belief update."
+    expected: synthesis
+
+  - id: syn-revise-built
+    kind: positive
+    text: "A built answer must be revised: new observations arrive overnight and the ranking may have moved."
+    expected: synthesis
+
+  - id: syn-empty-search
+    kind: positive
+    text: "We searched the docs and codebase and found nothing usable. Build the answer from the constraints we have."
+    expected: synthesis
+
+  - id: syn-cheap-reversible
+    kind: positive
+    text: "Which cheapest reversible step should the top candidate take first before we commit to it?"
+    expected: synthesis
