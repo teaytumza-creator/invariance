@@ -86,7 +86,8 @@ Pin to a tag or commit when the result matters. `main` is a moving target.
 | --- | --- |
 | Shapes what an agent checks and reports | **Yes** |
 | Makes an agent's reasoning more honest about evidence | **Yes, and measurable** |
-| Changes model weights, attention, or token probabilities | No |
+| Updates the model itself — weights, attention, its own probabilities | No |
+| Shifts this conversation's output through context | **Yes — the one channel a skill has** |
 | Runs Monte Carlo tree search, GPP, or graph inference | No |
 | Enforces permissions or creates persistent memory | No |
 
@@ -104,7 +105,8 @@ python -m tools.check_spec skills          # conforms to the Agent Skills spec
 python -m tools.check_repo .               # every link resolves, every YAML parses
 python -m tools.traceability skills evals/cases.yaml reports/coverage.md
 python -m tools.routing evals/routing.yaml skills reports/routing.md
-pytest -q                                  # 113 tests
+python -m tools.receipts evals/records     # tier-3 receipts complete before a number is quotable
+pytest -q                                  # 149 tests
 ruff check tools tests
 ```
 
@@ -123,6 +125,12 @@ asymmetry is the honest state of the project, not an oversight.
 them needs a real runtime and a judgement. A tier-3 result is only reportable
 with the runtime, model version, skill commit, input, output, and evaluator
 recorded. No receipt, no number.
+
+`tools/run_cases.py` drives the cases through a host runtime and writes that
+receipt, refusing to start without a runtime, model version, evaluator, and
+skill commit; `tools/receipts.py` refuses an incomplete receipt, in CI.
+Judging the response stays with a human or capable judge — the run is now
+recordable, and the judgement is still not automated.
 
 ## Layout
 
@@ -149,9 +157,10 @@ observations arrive.
 │           └── belief.md         # updates without numbers, ranked hypotheses
 ├── evals/
 │   ├── cases.yaml                # 30 behavioural cases, each claiming rules
-│   └── routing.yaml              # 40 routing prompts
-├── tools/                        # the four checks above
-├── tests/                        # 113 tests, including this repo's own failures
+│   ├── routing.yaml              # 40 routing prompts
+│   └── records/                   # tier-3 run receipts; empty until a run happens
+├── tools/                        # the checks above, plus the tier-3 recorder
+├── tests/                        # 149 tests, including this repo's own failures
 └── reports/                      # generated coverage and routing reports
 ```
 
@@ -159,7 +168,9 @@ observations arrive.
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md). The short version: a change to a rule
 needs a case that would fail without it. Changes that weaken a hard constraint
-are not accepted regardless of how convenient they are.
+are not accepted regardless of how convenient they are. And everything here is
+a working prior, not dogma — better tested evidence supersedes it; nothing
+else does.
 
 Security reports go to [`SECURITY.md`](SECURITY.md), not a public issue.
 

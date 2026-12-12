@@ -16,11 +16,32 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - 10 routing prompts targeting synthesis. With two skills, `tools/routing.py`
   enters its measurable mode (ADR 0003): trigger decisions are reported per
   prompt.
+- `tools/run_cases.py` — drives tier-3 cases through a host runtime and
+  writes one receipt per case with every ADR 0004 field. It refuses to
+  start without a runtime, model version, evaluator, and skill commit,
+  and computes no verdict: every receipt starts `verdict: pending`, and
+  only an evaluator who records the reasoning may change it.
+- `tools/receipts.py` and `evals/records/` — validates receipts (required
+  fields, known case, substituted command, verdict needs notes) and
+  fails the build on an incomplete one. An empty records directory passes,
+  because no run has been claimed.
+- 36 tests for the runner and the validator, including a refusal for each
+  missing ADR field.
 
 ### Changed
 
 - `tools/traceability.py` accepts a skills root and checks every skill against
   the shared case set; rule IDs must be unique across skills.
+- CI validates tier-3 receipts on every pull request.
+- The capability table and the SKILL.md "one idea" paragraph no longer say the
+  skill cannot change token probabilities. That row read as a half-truth
+  against the same table's "shapes what an agent checks: Yes". What is
+  true: the skill updates nothing about the model itself; its one channel is
+  context, and whether that steering moves the model is a measured question.
+- The update policy is stated, not implied: every rule, default, and wording
+  is a working prior. Better evidence that passes the checks supersedes it —
+  revise the guidance and its tests in one commit (a Bayesian update); without
+  it, the prior stands.
 - README and AGENTS.md counts updated in the same commit (the README drift
   tests enforce this).
 

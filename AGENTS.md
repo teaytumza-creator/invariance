@@ -28,6 +28,8 @@ here exists to make a claim checkable:
 | `tools/check_repo.py` | every local markdown link resolves, every YAML parses |
 | `tools/traceability.py` | every rule ID in every `SKILL.md` is exercised by a case |
 | `tools/routing.py` | the description carries the vocabulary people search for |
+| `tools/run_cases.py` | a tier-3 run produces its receipt, complete or not at all |
+| `tools/receipts.py` | a receipt missing any ADR 0004 field does not validate |
 
 ---
 
@@ -65,11 +67,12 @@ python -m tools.check_spec skills
 python -m tools.check_repo .
 python -m tools.traceability skills evals/cases.yaml reports/coverage.md
 python -m tools.routing evals/routing.yaml skills reports/routing.md
+python -m tools.receipts evals/records
 pytest -q
 ruff check tools tests
 ```
 
-All six must pass before you push. `pytest -q` currently reports **113 passed**.
+All seven must pass before you push. `pytest -q` currently reports **149 passed**.
 
 ---
 
@@ -84,7 +87,7 @@ to re-add them is strong and regular.
 | `skill.yaml` / `nodes.yaml` / `tests.yaml` sidecars | The original design. Measured at **110% of the size of the skill content**, with no runtime that reads them. Workflow structure survives as a coverage map instead. |
 | A `registry/` with checksums | Solves a distribution problem this project does not have. Git tags do the job. |
 | `api/openapi.yaml` | A contract for a server nobody runs. It documents an intention, not a capability. |
-| An automated tier-3 scorer | It would report a percentage that measures the grader, not the skill. The cases are specifications until a run records runtime, model version, skill commit, input, output, and evaluator. |
+| An automated tier-3 scorer | It would report a percentage that measures the grader, not the skill. The cases are specifications until a run records runtime, model version, skill commit, input, output, and evaluator. `tools/run_cases.py` records that run; it does not grade, and the scorer stays rejected. |
 | `CODE_OF_CONDUCT.md` | One click in GitHub settings. Copying it here adds maintenance without changing behaviour. |
 | Numeric confidence caps (0.95 / 0.85 / …) | The original design had them and never calibrated them. Qualitative confidence with a stated reason is honest; an invented decimal looks like measurement. |
 | Claiming the skill runs MCTS, GCN, hyperbolic embeddings, or CMA-OPT | A text file cannot perform them. `R-BOUNDARY-21` forbids the claim. This was the single biggest overreach in the prior drafts. |
@@ -139,6 +142,10 @@ README in the same commit.
 - `reports/*.md` are generated. Regenerate, never hand-edit.
 - Commit messages state what changed and why it was necessary. The diff already
   states what changed.
+- Everything in this repository is a working prior. Better evidence that passes
+  the checks above supersedes it — update the guidance and its tests in one
+  commit. Do not defend a prior against better evidence; do not drop one
+  without it.
 
 ---
 

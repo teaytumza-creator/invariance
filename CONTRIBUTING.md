@@ -21,6 +21,15 @@ does not believe its own rule.
 
 So the gate is not bureaucracy. It is the product.
 
+## Priors, not dogma
+
+Everything here — rules, defaults, wordings — is a working prior: it is held and
+used until better evidence replaces it, never defended for its own sake.
+
+Better means tested and proven, not newer or more convenient. When such
+evidence arrives, do a Bayesian update: revise the guidance and its tests
+together, in one commit. When it does not arrive, the prior stands.
+
 ## Workflow
 
 ```bash
@@ -33,6 +42,7 @@ python -m tools.check_spec skills
 python -m tools.check_repo .
 python -m tools.traceability skills/invariance evals/cases.yaml
 python -m tools.routing evals/routing.yaml skills reports/routing.md
+python -m tools.receipts evals/records
 ```
 
 Then open a PR. Fill in the template — it asks which rule changed and which case

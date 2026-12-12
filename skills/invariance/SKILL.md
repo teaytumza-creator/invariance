@@ -32,9 +32,9 @@ answer changes, then what changed was not the world — it was the wording. An
 answer that shifts with its packaging was never anchored to evidence.
 
 This skill is a procedure, not an engine. It shapes what an agent checks and
-reports. It cannot change a model's weights, its attention pattern, its token
-probabilities, or its permissions. Every claim below is something an agent can
-do with text and tools, and nothing more.
+reports. It changes nothing about the model itself — no weight updates, no
+attention rewiring, no permissions. Its one channel is context, and whether
+that steering moves the model is a measured question, not an assumption.
 
 ## What counts as success
 
