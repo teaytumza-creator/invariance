@@ -48,6 +48,9 @@ jobs:
       - name: Routing benchmark
         run: python -m tools.routing evals/routing.yaml skills reports/routing.md
 
+      - name: Tier-3 receipts are complete
+        run: python -m tools.receipts evals/records
+
       - name: Tests
         run: pytest -q
 
